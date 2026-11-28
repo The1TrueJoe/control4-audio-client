@@ -416,8 +416,8 @@ impl Zone {
 /// and the data; its fragment offsets do not count those 8 bytes. Stock `rtpgstdepay`
 /// knows neither, so it drops every frame. Returns the packet in stock framing, or `None`
 /// if it is already stock.
-// ponytail: the timestamp is discarded; RTP timestamps carry the timing. Use it if
-// multi-room alignment turns out to need it.
+/// The timestamp is discarded: RTP timestamps carry the timing. Use it if
+/// multi-room alignment turns out to need it.
 fn strip_c4_timestamp(pkt: &[u8]) -> Option<Vec<u8>> {
     let cc = usize::from(*pkt.first()? & 0x0f);
     let mut p = 12 + 4 * cc;
