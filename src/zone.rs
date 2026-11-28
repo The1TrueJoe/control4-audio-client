@@ -298,8 +298,8 @@ impl Zone {
         let sink = self.cfg.sink.clone().unwrap_or_else(|| {
             format!("alsasink device={}", self.cfg.device.as_deref().unwrap_or("default"))
         });
-        // ponytail: RTP on the session port (or the mcast group) and no RTCP-in socket; the
-        // exact socket layout is unconfirmed until a capture (see PROTOCOL.md).
+        // RTP on the session port (or the mcast group) and no RTCP-in socket. The exact
+        // socket layout is unconfirmed until a capture (see PROTOCOL.md).
         let (addr, rtp_port) = match s.mcast.rsplit_once(':').and_then(|(g, p)| Some((g, p.parse::<u16>().ok()?))) {
             Some((group, port)) => (format!("address={group} "), port),
             None => (String::new(), s.port),
